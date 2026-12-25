@@ -26,7 +26,7 @@ run:
 
 # Run with example device
 run-example:
-	RUST_LOG=info TASMOTA_DEVICES=192.168.1.100 cargo run
+	RUST_LOG=info TASMOTA_DEVICES=192.0.2.100 cargo run
 
 # Docker build
 docker-build:

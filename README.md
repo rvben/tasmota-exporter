@@ -26,7 +26,7 @@ A Prometheus exporter for Tasmota devices, written in Rust.
 docker run -d \
   --name tasmota-exporter \
   -p 9503:9503 \
-  -e TASMOTA_DEVICES="192.168.1.100,192.168.1.101" \
+  -e TASMOTA_DEVICES="192.0.2.100,192.0.2.101" \
   ghcr.io/rvben/tasmota-exporter:latest
 ```
 
@@ -34,7 +34,7 @@ docker run -d \
 
 ```bash
 make build
-./target/release/tasmota-exporter --devices 192.168.1.100
+./target/release/tasmota-exporter --devices 192.0.2.100
 ```
 
 ## Configuration
@@ -89,7 +89,7 @@ services:
     ports:
       - "9503:9503"
     environment:
-      - TASMOTA_DEVICES=192.168.1.100,192.168.1.101,192.168.1.102
+      - TASMOTA_DEVICES=192.0.2.100,192.0.2.101,192.0.2.102
       - POLL_INTERVAL=30
       - RUST_LOG=info
 ```

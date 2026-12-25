@@ -3,7 +3,7 @@ use serde_json;
 
 #[tokio::main]
 async fn main() {
-    let url = "http://10.10.20.19/cm?cmnd=Status%2010";
+    let url = "http://198.51.100.19/cm?cmnd=Status%2010";
     let response = reqwest::get(url).await.unwrap();
     let text = response.text().await.unwrap();
     
