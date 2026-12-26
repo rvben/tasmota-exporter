@@ -2,6 +2,7 @@
 name = "tasmota-exporter"
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.90"
 authors = ["Ruben Jongejan <ruben.jongejan@gmail.com>"]
 description = "Prometheus exporter for Tasmota devices"
 license = "MIT"

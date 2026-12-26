@@ -1,4 +1,7 @@
-.PHONY: all build test clean run docker-build docker-push release lint fmt check
+.PHONY: all build test clean run docker-build docker-push release lint fmt check msrv
+
+# Minimum supported Rust version, read from Cargo.toml.
+MSRV := $(shell sed -n 's/^rust-version = "\(.*\)"/\1/p' Cargo.toml)
 
 # Variables
 BINARY_NAME := tasmota-exporter
@@ -56,3 +59,7 @@ fmt:
 check:
 	cargo fmt -- --check
 	cargo clippy -- -D warnings
+
+# Check that the crate builds with the declared minimum supported Rust version.
+msrv:
+	cargo +$(MSRV) check --locked --all-targets
