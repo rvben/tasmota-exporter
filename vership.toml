@@ -1,0 +1,9 @@
+[project]
+branch = "main"
+
+[changelog]
+unconventional = "exclude"
+
+[checks]
+lint_command = "make lint"
+test_command = "make test"

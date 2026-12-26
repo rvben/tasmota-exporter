@@ -1,4 +1,4 @@
-.PHONY: all build test clean run docker-build docker-push release lint fmt check msrv
+.PHONY: all build test clean run docker-build docker-push release-patch release-minor release-major lint fmt check msrv
 
 # Minimum supported Rust version, read from Cargo.toml.
 MSRV := $(shell sed -n 's/^rust-version = "\(.*\)"/\1/p' Cargo.toml)
@@ -41,11 +41,16 @@ docker-push: docker-build
 	docker push $(DOCKER_IMAGE):$(VERSION)
 	docker push $(DOCKER_IMAGE):latest
 
-# Create a new release
-release: lint test
-	@echo "Creating release v$(VERSION)..."
-	git tag -a v$(VERSION) -m "Release version $(VERSION)"
-	git push origin v$(VERSION)
+# Releases are cut by vership: it bumps Cargo.toml and Cargo.lock, writes the
+# changelog, runs the checks, then tags and pushes.
+release-patch:
+	vership bump patch
+
+release-minor:
+	vership bump minor
+
+release-major:
+	vership bump major
 
 # Lint the code
 lint:
